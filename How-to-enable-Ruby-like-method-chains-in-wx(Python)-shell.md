@@ -1,3 +1,5 @@
+**Introduction**
+
 In Ruby, everything is an object. 
 Every bit of information and code can be given their own properties and actions
 as an example below, (https://www.ruby-lang.org/en/about/)
