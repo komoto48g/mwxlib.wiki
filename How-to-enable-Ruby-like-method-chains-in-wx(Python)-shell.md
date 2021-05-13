@@ -2,7 +2,7 @@ In Ruby, everything is an object.
 Every bit of information and code can be given their own properties and actions
 as an example below, (https://www.ruby-lang.org/en/about/)
 ```ruby
-rb> 5.times { print "We *love* Ruby -- it's outrageous!" }
+irb> 5.times { print "We *love* Ruby -- it's outrageous!" }
 ```
 Some of them have criticized Python as an *inconsistent* language.
 For example, Python uses mix of method and functions like `sum((1,2,3,4j)).real`.
@@ -21,11 +21,11 @@ Next, I have extended the wx.py.shell to realize the *chain* rule.
 
 Here shows a simple example:
 ```ruby
-rb> p 5.times.to_a
+irb> p 5.times.to_a
 [0, 1, 2, 3, 4]
 ```
 ```python
-py> 5 @range @list @p
+>>> 5 @range @list @p
 [0, 1, 2, 3, 4]
 ```
 You may notice that the printing function (p = print) is also chained.
