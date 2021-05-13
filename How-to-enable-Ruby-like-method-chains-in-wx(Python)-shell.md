@@ -31,9 +31,6 @@ irb> p 5.times.to_a
 You may notice that the printing function (p = print) is also chained.
 
 In the next example, you will see that methods and functions in any modules are chained.
-
-![shell-magic](images/shell-magic.gif)
-
 Suppose 'buf' is the binary data received from the image server.
 The input and output-code are like these:
 ```python
@@ -43,4 +40,5 @@ The input and output-code are like these:
 # interpreted as:
 ==> plt.imshow(np.asarray(Image.open(io.BytesIO(buf)))); plt.show()
 ```
+![shell-magic](images/shell-magic.gif)
 Also, note that we are pressing [C-j] (eval-expression) each time we chain to see if the py expression is correct.
