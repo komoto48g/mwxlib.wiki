@@ -30,9 +30,7 @@ py> 5 @range @list @p
 You may notice that the printing function (p = print) is also chained.
 I have extended the wx.py.shell to allow *chain* of the functions as follows:
 
-2. In the next example, you see that methods and functions in any modules are chained.
-It is important to note that the each time chained, it is possible to check the py expression correct 
-by hitting [C-j](eval-expression) in the shell.
+In the next example, you will see that methods and functions in any modules are chained.
 
 ![shell-magic](images/shell-magic.gif)
 
@@ -45,3 +43,4 @@ The input and output-code are like these:
 # interpreted as:
 ==> plt.imshow(np.asarray(Image.open(io.BytesIO(buf)))); plt.show()
 ```
+Also, note that we are pressing [C-j] (eval-expression) each time we chain to see if the py expression is correct.
