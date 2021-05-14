@@ -19,7 +19,6 @@ x @ y => y(x)
 ```
 Hence, we can chain methods as `x @y @z => z(y(x))` I named this rule 'pullback' which comes from mathematical terminology.
 Actually, this rule can chain not only the instance method but also *ANY functions*.
-Next, I have extended the wx.py.shell to realize the *chain* rule.
 
 Here shows a simple example:
 ```ruby
