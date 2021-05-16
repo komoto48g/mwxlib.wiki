@@ -40,9 +40,9 @@ In the next example, you will see that methods and functions in any modules are 
 ```
 ![demo](https://github.com/komoto48g/mwxlib/wiki/images/shell-magic.gif)
 
-Also, note that you can check if the py expression is correct each time you chain. This is the greatest benefit of Shell being a REPL, not just a text editor. 
+Also, note that you can check if the py expression is correct each time you chain. This is the greatest benefit of Shell being a REPL, not just a text editor. So I have overridden and extended the py.shell, which was the best choice for me to experiment with my idea, the chain rules. it works very well for me more than I expected!
 
 **Remarks**
 
-So I have overridden and extended the py.shell, which was the best choice for me to experiment with my idea, the chain rules. it works very well for me more than I expected!
+Thank you for reading. 😄 If you are interested in this idea, please visit [my GitHub](https://github.com/komoto48g/mwxlib), and have some try. I also have been reinforcing auto-comp functions, and I hope it will be useful not only for beginners but also for professionals.
 
