@@ -1,24 +1,23 @@
+<!--
+TITLE: A new idea of Ruby-like method chain in wx(Python) shell
+-->
 **Introduction**
 
-In Ruby, everything is an object. 
-Every bit of information and code can be given their own properties and actions
-as an example below, (https://www.ruby-lang.org/en/about/)
+I have been using py.shell in my application. Recently I realized that wxPython could implement a Ruby-like method chain and tried it.
+
+> Quote: In Ruby, everything is an object. Every bit of information and code can be given their own properties and actions. ... Ruby’s pure object-oriented approach is most commonly demonstrated by a bit of code that applies an action to a number. (https://www.ruby-lang.org/en/about/)
 ```ruby
 irb> 5.times { print "We *love* Ruby -- it's outrageous!" }
 ```
-Some of them have criticized Python as an *inconsistent* language.
-For example, Python uses mix of method and functions like `sum((1,2,3,4j)).real`.
-Ugly? No. Rather, I think, it is the *flexibility* of Python, no *inconsistency*.
+Some of them have criticized Python as an *inconsistent* language. For example, Python uses mix of method and functions like `sum((1,2,3,4j)).real`. Ugly? No. Rather, I think, it is the *flexibility* of Python, no *inconsistency*.
 
 **Theory**
 
-I got an idea to make Python chainable like Ruby.
-To do that, one and only one quite simple rule was required, as follows;
+I got an idea to make Python chainable like Ruby. To do that, one and only one quite simple rule was required as follows;
 ```
 x @ y => y(x)
 ```
-Hence, we can chain methods as `x @y @z => z(y(x))` I named this rule 'pullback' which comes from mathematical terminology.
-Actually, this rule can chain not only the instance method but also *ANY functions*.
+Hence, we can chain methods as `x @y @z => z(y(x))`. I named this rule 'pullback' which comes from mathematical terminology. Actually, this rule can chain not only the instance method but also *ANY functions*.
 
 Here shows a simple example:
 ```ruby
@@ -29,11 +28,9 @@ irb> p 5.times.to_a
 >>> 5 @range @list @p
 [0, 1, 2, 3, 4]
 ```
-You may notice that the printing function (p = print) is also chained.
+Note that the printing function (p = print) is also chained. 
 
-In the next example, you will see that methods and functions in any modules are chained.
-Suppose 'buf' is the binary data received from the image server.
-The input and output-code are like these:
+In the next example, you will see that methods and functions in any modules are chained. Suppose `buf` is the binary data received from the image server. The input and output-code are like these:
 ```python
 # input:
 >>> buf @io.BytesIO @Image.open @np.asarray @plt.imshow; plt.show()
@@ -41,5 +38,11 @@ The input and output-code are like these:
 # interpreted as:
 ==> plt.imshow(np.asarray(Image.open(io.BytesIO(buf)))); plt.show()
 ```
-![shell-magic](images/shell-magic.gif)
-Also, note that we are pressing [C-j] (eval-expression) each time we chain to see if the py expression is correct.
+![demo](https://github.com/komoto48g/mwxlib/wiki/images/shell-magic.gif)
+
+Also, note that you can check if the py expression is correct each time you chain. This is the greatest benefit of Shell being a REPL, not just a text editor. 
+
+**Remarks**
+
+So I have overridden and extended the py.shell, which was the best choice for me to experiment with my idea, the chain rules. it works very well for me more than I expected!
+
