@@ -8,7 +8,7 @@ Suppose `hotkey` is a function that converts the event.KeyCode as "hotkey" strin
 
 The way sample code works is very simple.
 The key event is passed to the handler of SSM. 
-If you press (and release) the keys 'a' or 'Control-a', the handler performs the specified actions in the list.
+If you press (and release) the keys 'x' or 'Control-x', the handler performs the specified actions in the list.
 This behavior is a mimic of the accelerator table defined on the panel object.
 ```
 from keys import hotkey
@@ -23,10 +23,10 @@ class Panel(wx.Panel):
         wx.Panel.__init__(self, parent)
         
         self.handler = SSM({
-                'a pressed' : [ lambda v: print('{} is pressed'.format(v.key)) ],
-               'a released' : [ lambda v: print('{} is released'.format(v.key)) ],
-              'C-a pressed' : [ lambda v: print('{} is pressed'.format(v.key)) ],
-             'C-a released' : [ lambda v: print('{} is released'.format(v.key)) ],
+                'c pressed' : [ lambda v: print('{} is pressed'.format(v.key)) ],
+               'c released' : [ lambda v: print('{} is released'.format(v.key)) ],
+              'C-c pressed' : [ lambda v: print('{} is pressed'.format(v.key)) ],
+             'C-c released' : [ lambda v: print('{} is released'.format(v.key)) ],
         })
         self.Bind(wx.EVT_KEY_DOWN, self.on_key_press)
         self.Bind(wx.EVT_KEY_UP, self.on_key_release)
@@ -86,8 +86,6 @@ class Panel(wx.Panel):
         
         self.handler = FSM({
                 0 : {
-                    'a pressed' : [ 0, lambda v: print('{} is pressed'.format(v.key))],
-                   'a released' : [ 0, lambda v: print('{} is released'.format(v.key))],
                   'C-c pressed' : [ 1, lambda v: print('{} is pressed'.format(v.key))],
                     '* pressed' : [ 0, lambda v: v.Skip() ], # skip to parent menu
                 },
@@ -121,7 +119,7 @@ if __name__ == "__main__":
 ```
 
 There are two more improvements.
-1. the handler accepts keys including wildcards using fnmatch (Unix filename pattern matching). This allows the user to omit a lot of typing to define keys mapping. For example, 4 lines above (*alt, *ctrl, *shift, and *[LR]Win) describes that any key that does not contain char code and contains only modifies just make transition to its original state and do nothing.
+1. the handler accepts keys including wildcards using fnmatch (Unix filename pattern matching). This allows the user to omit a lot of typing to define keys mapping. For example, 4 lines above (*alt, *ctrl, *shift, and *[LR]Win) describes that any key event containing no char code and only modifiers just make transition to the original state and do nothing.
 2. EVT_CHAR_HOOK is bound to the handler to grab the key event before the frame menubar does it.
 If you skip the event, the event is passed to the parent frame menubar and the shortcut keys defined on the menubar and the accelerator table are processed normally.
 
