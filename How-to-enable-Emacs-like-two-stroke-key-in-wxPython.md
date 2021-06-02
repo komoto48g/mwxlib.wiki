@@ -47,6 +47,13 @@ if __name__ == "__main__":
 
 The next idea is to extend SSM to FSM (Finite state machine).
 
+The theory of FSM, developed in mid 20th century, is one of the most useful models in system design. 
+This concept is very simple and I don't explain here, but if your want to learn this concept more, see Wikipedia.
+
+The way sample code works is still quite simple.
+The key event is passed to the handler of FSM.
+If you press 'C-c (Control-c)', the handler transits from the initial state 0 to the next state 1 and performs the specified actions in the list. Thne, if you press 'C-c' again, the handler transits 1 to 0 and performs the specified actions.
+This behavior is a mimic of the two-stroke key of emacs.
 ```
 from keys import hotkey
 import fnmatch
