@@ -127,5 +127,5 @@ If you skip the event, it is passed to the parent frame and the shortcut keys de
 
 **Remarks**
 
-Thank you for reading. 😄 I'm happy if you share this idea with me. 
+Thank you for reading this long post. 😄 I'm happy if I can share this idea with you. 
 I've been feeling that the design of the menu and accelerator is a little bit old-fashion, and hope if this may help to improve wx more!
