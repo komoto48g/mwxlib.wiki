@@ -53,7 +53,7 @@ This concept is very simple and I don't explain here, but if your want to learn 
 
 The way sample code works is still quite simple.
 The key event is passed to the handler of FSM.
-If you press 'C-c (Control-c)', the handler transits from the initial state 0 to the next state 1 and performs the specified actions in the list. Thne, if you press 'C-c' again, the handler transits 1 to 0 and performs the specified actions.
+If you press 'C-c (Control-c)', the handler transits from the initial state 0 to the next state 1 and performs the specified actions in the list. Then, if you press 'C-c' again, the handler transits 1 to 0 and performs the specified actions.
 This behavior is a mimic of the two-stroke key of emacs.
 ```
 from keys import hotkey
