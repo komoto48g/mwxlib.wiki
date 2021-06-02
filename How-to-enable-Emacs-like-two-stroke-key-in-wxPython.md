@@ -1,7 +1,7 @@
 :construction:
 This is an introduction to how to enable Emacs-like two-stroke key in wxPython.
 
-1. Mimic the accelerator table
+## Mimic the accelerator table
 
 Suppose `hotkey` is a function that converts the event.KeyCode as "hotkey" string and overwrite event.key like `C-M-S-x`. The modifiers are arranged in the same order as matplotlib, such as ctrl + alt(meta) + shift. (The matplotlib has recently changed the order from version 3.4.x to shift+meta+ctrl, but I'm using the old way here)
 
@@ -43,7 +43,7 @@ if __name__ == "__main__":
     app.MainLoop()
 ```
 
-2. Improve the handler
+## Improve the handler
 
 The next idea is to extend SSM to FSM (Finite state machine).
 
