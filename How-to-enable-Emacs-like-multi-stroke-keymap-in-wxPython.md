@@ -128,4 +128,4 @@ If you skip the event, it is passed to the parent frame and the shortcut keys de
 **Remarks**
 
 Thank you for reading this long post. 😄 I'm happy if I can share this idea with you. 
-I've been feeling that the design of the menu and accelerator is a little bit old-fashion, and hope if this may help to improve wx more!
+As with most mathematical and physical ideas which are truly fundamental, the concept of the FSM is very simple. Also, I think this general concept can absorb the difference between the qt signal slot model and the wx event handler model. I hope this could be a help for the next improvement of wxPython!
