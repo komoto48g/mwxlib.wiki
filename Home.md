@@ -4,6 +4,6 @@ Welcome to the mwxlib wiki!
 
 - [[Ruby v.s. Python|How-to-enable-Ruby-like-method-chains-in-wx(Python)-shell]]
 
-- [[Emacs-ilke keybindings|How-to-enable-Emacs-like-two-stroke-key-in-wxPython]] :construction:
+- [[Emacs-ilke keybindings|How-to-enable-Emacs-like-multi-stroke-keymap-in-wxPython]] :construction:
 
 That's it!
