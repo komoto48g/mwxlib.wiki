@@ -124,3 +124,8 @@ Note that there are two more improvements.
 
 2. EVT_CHAR_HOOK is bound to the handler to grab the key events before the frame menubar does, and prevent menubar to invoke the defined shortcut key events.
 If you skip the event, it is passed to the parent frame and the shortcut keys defined on the menubar (and maybe the accelerator table) are processed normally.
+
+**Remarks**
+
+Thank you for reading. 😄 I'm happy if you share this idea with me. 
+I've been feeling that the design of the menu and accelerator is a little bit old-fashion, and hope if this may help to improve wx more!
