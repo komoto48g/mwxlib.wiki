@@ -16,7 +16,7 @@ import wx
 
 class SSM(dict):
     def __call__(self, event, *args):
-        return [act(*args) for act in self.get(event) or()]
+        return [act(*args) for act in self.get(event) or ()]
 
 class Panel(wx.Panel):
     def __init__(self, parent):
@@ -118,7 +118,9 @@ if __name__ == "__main__":
     app.MainLoop()
 ```
 
-There are two more improvements.
+Note that there are two more improvements.
+
 1. the handler accepts keys including wildcards as fnmatch (Unix filename pattern matching). This allows the user to omit a lot of typing to define keys mapping. For example, 4 lines above (*alt, *ctrl, *shift, and *[LR]Win) describes that any key events containing no char code and only modifiers just make transition to the original state and do nothing.
+
 2. EVT_CHAR_HOOK is bound to the handler to grab the key events before the frame menubar does, and prevent menubar to invoke the defined shortcut key events.
 If you skip the event, it is passed to the parent frame and the shortcut keys defined on the menubar (and maybe the accelerator table) are processed normally.
