@@ -77,8 +77,8 @@ class FSM(dict):
                 act(*args)
             return True
         for pat in context:
-            if fnmatch.fnmatchcase(event, pat):
-                return self.call(pat, *args) # recursive call with matched pattern
+            if fnmatch.fnmatchcase(event, pat): # if not found, search for matching
+                return self.call(pat, *args)    # then recursive call with matched pattern
 
 class Panel(wx.Panel):
     def __init__(self, parent):
@@ -119,8 +119,6 @@ if __name__ == "__main__":
 ```
 
 There are two more improvements.
-1. the handler accepts keys including wildcards using fnmatch (Unix filename pattern matching). This allows the user to omit a lot of typing to define keys mapping. For example, 4 lines above (*alt, *ctrl, *shift, and *[LR]Win) describes that any key event containing no char code and only modifiers just make transition to the original state and do nothing.
-2. EVT_CHAR_HOOK is bound to the handler to grab the key event before the frame menubar does it.
-If you skip the event, the event is passed to the parent frame menubar and the shortcut keys defined on the menubar and the accelerator table are processed normally.
-
-
+1. the handler accepts keys including wildcards as fnmatch (Unix filename pattern matching). This allows the user to omit a lot of typing to define keys mapping. For example, 4 lines above (*alt, *ctrl, *shift, and *[LR]Win) describes that any key events containing no char code and only modifiers just make transition to the original state and do nothing.
+2. EVT_CHAR_HOOK is bound to the handler to grab the key events before the frame menubar does, and prevent menubar to invoke the defined shortcut key events.
+If you skip the event, it is passed to the parent frame and the shortcut keys defined on the menubar (and maybe the accelerator table) are processed normally.
