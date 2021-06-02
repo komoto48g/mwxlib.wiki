@@ -8,7 +8,7 @@ Suppose `hotkey` is a function that converts the event.KeyCode as "hotkey" strin
 
 The way sample code works is very simple.
 The key event is passed to the handler of SSM. 
-If you press (and release) the keys 'x' or 'Control-x', the handler performs the specified actions in the list.
+If you press (and release) the keys 'c' or 'Control-c', the handler performs the specified actions in the list.
 This behavior is a mimic of the accelerator table defined on the panel object.
 ```
 from keys import hotkey
