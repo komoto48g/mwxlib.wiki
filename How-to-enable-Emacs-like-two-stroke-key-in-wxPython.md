@@ -47,3 +47,67 @@ if __name__ == "__main__":
 
 The next idea is to extend SSM to FSM (Finite state machine).
 
+```
+from keys import hotkey
+import fnmatch
+import wx
+
+class FSM(dict):
+    def __init__(self, contexts=None, default=None):
+        dict.__init__(self, contexts or {})
+        self.state = default
+    
+    def __call__(self, event, *args):
+        return self.call(event, *args)
+    
+    def call(self, event, *args):
+        context = self[self.state]
+        if event in context:
+            transaction = context[event]
+            self.state = transaction[0] # the state transits here
+            for act in transaction[1:]: # then execute the actions
+                act(*args)
+            return True
+        for pat in context:
+            if fnmatch.fnmatchcase(event, pat):
+                return self.call(pat, *args) # recursive call with matched pattern
+
+class Panel(wx.Panel):
+    def __init__(self, parent):
+        wx.Panel.__init__(self, parent)
+        
+        self.handler = FSM({
+                0 : {
+                    'a pressed' : [ 0, lambda v: print('{} is pressed'.format(v.key))],
+                   'a released' : [ 0, lambda v: print('{} is released'.format(v.key))],
+                  'C-c pressed' : [ 1, lambda v: print('{} is pressed'.format(v.key))],
+                    '* pressed' : [ 0, lambda v: v.Skip() ], # skip to parent menu
+                },
+                1 : {
+                  'C-c pressed' : [ 0, lambda v: print('[C-c {}] is pressed'.format(v.key))],
+                 '*alt pressed' : ( 1, ),
+                '*ctrl pressed' : ( 1, ),
+               '*shift pressed' : ( 1, ),
+             '*[LR]win pressed' : ( 1, ),
+                    '* pressed' : [ 0, lambda v: print('[C-c {}] is skipped'.format(v.key))],
+                },
+            },
+            default=0
+        )
+        ## self.Bind(wx.EVT_KEY_DOWN, self.on_key_press)
+        self.Bind(wx.EVT_CHAR_HOOK, self.on_key_press)
+        self.Bind(wx.EVT_KEY_UP, self.on_key_release)
+    
+    def on_key_press(self, evt):
+        self.handler('{} pressed'.format(hotkey(evt)), evt)
+    
+    def on_key_release(self, evt):
+        self.handler('{} released'.format(hotkey(evt)), evt)
+
+if __name__ == "__main__":
+    app = wx.App()
+    frm = wx.Frame(None)
+    frm.panel = Panel(frm)
+    frm.Show()
+    app.MainLoop()
+```
