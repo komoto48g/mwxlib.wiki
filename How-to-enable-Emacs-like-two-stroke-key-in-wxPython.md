@@ -118,3 +118,10 @@ if __name__ == "__main__":
     frm.Show()
     app.MainLoop()
 ```
+
+There are two more improvements.
+1. the handler accepts keys including wildcards using fnmatch (Unix filename pattern matching). This allows the user to omit a lot of typing to define keys mapping.
+2. EVT_CHAR_HOOK is bound to the handler to grab the key event before the frame menubar does it.
+If you skip the event, the event is passed to the parent frame menubar and the shortcut keys defined on the menubar and the accelerator table are processed normally.
+
+
