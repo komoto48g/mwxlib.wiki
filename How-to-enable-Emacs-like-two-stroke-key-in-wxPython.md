@@ -4,7 +4,7 @@ This is an introduction to how to enable Emacs-like two-stroke key in wxPython.
 ## Mimic the accelerator table
 The first idea is to mimic the accelerator table using SSM (single state machine)
 
-Suppose `hotkey` is a function that converts the event.KeyCode as "hotkey" string and overwrite event.key like `C-M-S-x`. The modifiers are arranged in the same order as matplotlib, such as ctrl + alt(meta) + shift. (The matplotlib has recently changed the order from version 3.4.x to shift+meta+ctrl, but I'm using the old way here)
+Suppose `hotkey` is a function that converts the event.KeyCode as "hotkey" string and overwrite event.key like `C-M-S-x`. The modifiers are arranged in the same order as matplotlib, such as ctrl + alt(meta) + shift. (The matplotlib has recently changed the order from version 3.4.x to shift+alt+ctrl, but I'm using the old way here)
 
 The way sample code works is very simple.
 The key event is passed to the handler of SSM. 
@@ -121,7 +121,7 @@ if __name__ == "__main__":
 ```
 
 There are two more improvements.
-1. the handler accepts keys including wildcards using fnmatch (Unix filename pattern matching). This allows the user to omit a lot of typing to define keys mapping.
+1. the handler accepts keys including wildcards using fnmatch (Unix filename pattern matching). This allows the user to omit a lot of typing to define keys mapping. For example, 4 lines above (*alt, *ctrl, *shift, and *[LR]Win) describes that any key that does not contain char code and contains only modifies just make transition to its original state and do nothing.
 2. EVT_CHAR_HOOK is bound to the handler to grab the key event before the frame menubar does it.
 If you skip the event, the event is passed to the parent frame menubar and the shortcut keys defined on the menubar and the accelerator table are processed normally.
 
