@@ -1,15 +1,16 @@
 :construction:
 This is an introduction to how to enable Emacs-like two-stroke key in wxPython.
 
-## Mimic the accelerator table
+## Mimic the accelerator table (on the Panel)
 The first idea is to mimic the accelerator table using SSM (single state machine)
 
-Suppose `hotkey` is a function that converts the event.KeyCode as "hotkey" string and overwrite event.key like `C-M-S-x`. The modifiers are arranged in the same order as matplotlib, such as ctrl + alt(meta) + shift. (The matplotlib has recently changed the order from version 3.4.x to shift+alt+ctrl, but I'm using the old way here)
+Suppose `hotkey` is a function that converts the event.KeyCode like `C-M-S-key` string and overwrite event.key. For example, if the Control key and 'c' are pressed, the event.key becomes 'C-c'.
 
-The way sample code works is very simple.
-The key event is passed to the handler of SSM. 
-If you press (and release) the keys 'c' or 'Control-c', the handler performs the specified actions in the list.
-This behavior is a mimic of the accelerator table defined on the panel object.
+Also, suppose the modifier keys are arranged in the same order as matplotlib, such as ctrl + alt(meta) + shift. (The matplotlib has recently changed the order from version 3.4.x to shift+alt+ctrl, but I'm using the old way here)
+
+The sample code below works as a mimic of the accelerator table defined in the panel object.
+When you press (and release) the key 'c' or 'C-c' on the panel, the event is passed to the SSM handler. Then, the handler performs the specified action in the list specified by the key "c pressed" or `C-c pressed`.
+
 ```
 from keys import hotkey
 import wx
@@ -46,15 +47,13 @@ if __name__ == "__main__":
 ```
 
 ## Improve the handler
-The next idea is to extend SSM to FSM (Finite state machine).
+In the next step, we extend SSM to FSM (Finite state machine).
 
 The theory of FSM, developed in mid 20th century, is one of the most useful models in system design. 
 This concept is very simple and I don't explain here, but if your want to learn this concept more, see Wikipedia.
 
-The way sample code works is still quite simple.
-The key event is passed to the handler of FSM.
-If you press 'C-c (Control-c)', the handler transits from the initial state 0 to the next state 1 and performs the specified actions in the list. Then, if you press 'C-c' again, the handler transits 1 to 0 and performs the specified actions.
-This behavior is a mimic of the two-stroke key of emacs.
+The way sample code works is still quite simple. If you press 'C-c', the handler transits from the initial state 0 to the next state 1 and performs the specified actions in the list. Then, if you press 'C-c' again, the handler transits 1 to 0 and performs the specified actions. This behavior is a mimic of the two-stroke key of emacs.
+
 ```
 from keys import hotkey
 import fnmatch
@@ -120,12 +119,14 @@ if __name__ == "__main__":
 
 Note that there are two more improvements.
 
-1. the handler accepts keys including wildcards as fnmatch (Unix filename pattern matching). This allows the user to omit a lot of typing to define keys mapping. For example, 4 lines above (*alt, *ctrl, *shift, and *[LR]Win) describes that any key events containing no char code and only modifiers just make transition to the original state and do nothing.
+1. The handler accepts keys including wildcards as fnmatch (Unix filename pattern matching). This allows the user to omit a lot of typing to define keys mapping. For example, 4 lines above (*alt, *ctrl, *shift, and *[LR]Win) describes that any key events containing no char code and only modifiers just make transition to the original state and do nothing.
 
-2. EVT_CHAR_HOOK is bound to the handler to grab the key events before the frame menubar does, and prevent menubar to invoke the defined shortcut key events.
-If you skip the event, it is passed to the parent frame and the shortcut keys defined on the menubar (and maybe the accelerator table) are processed normally.
+2. EVT_CHAR_HOOK is bound to the handler to grab the key events before the frame menubar does, and prevent menubar to invoke the defined shortcut key events. If you skip the event, it is passed to the parent frame and the shortcut keys defined on the menubar (and maybe the accelerator table) are processed normally.
+
+That's it!
 
 **Remarks**
 
-Thank you for reading this long post. 😄 I'm happy if I can share this idea with you. 
-As with most mathematical and physical ideas which are truly fundamental, the concept of the FSM is very simple. Also, I think this general concept can absorb the difference between the qt signal slot model and the wx event handler model. I hope this could be a help for the next improvement of wxPython!
+Thank you for reading this long post. 😄 I'm happy if I can share this idea with you and I hope this could be a help for the next improvement of the menubar and accelerator!
+
+As with most mathematical and physical ideas which are truly fundamental, the concept of the FSM is very simple. I think this general concept could absorb the difference between the qt signal slot model and the wx event handler model.
